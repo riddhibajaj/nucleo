@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riddhi Bajaj - Chief of Staff Application | Nucleo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+        rel="stylesheet">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔳</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --deep-navy: #0A0A0F;
+            --navy-surface: #0F1117;
+            --navy-elevated: #161B27;
+            --navy-border: #1E2535;
+            --electric-blue: #3B82F6;
+            --electric-blue-glow: rgba(59, 130, 246, 0.35);
+            --electric-blue-dim: rgba(59, 130, 246, 0.12);
+            --cyber-green: #22C55E;
+            --cyber-green-glow: rgba(34, 197, 94, 0.3);
+            --cyber-green-dim: rgba(34, 197, 94, 0.1);
+            --off-white: #F8FAFC;
+            --silver: #E2E8F0;
+            --muted: #64748B;
+            --muted-light: #94A3B8;
+            --scan-line: rgba(59, 130, 246, 0.06);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.7;
+            color: var(--silver);
+            background: var(--deep-navy);
+            overflow-x: hidden;
+        }
+
+        /* Scan-line overlay on entire page */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(0deg,
+                    transparent,
+                    transparent 2px,
+                    var(--scan-line) 2px,
+                    var(--scan-line) 4px);
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.4;
+        }
+
+        /* ─── Navigation ─── */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--navy-border);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav.scrolled {
+            border-bottom-color: rgba(59, 130, 246, 0.3);
+            box-shadow: 0 1px 0 0 rgba(59, 130, 246, 0.15);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.25rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: var(--electric-blue);
+            text-decoration: none;
+            letter-spacing: 0.1em;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .nav-logo::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--cyber-green);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--cyber-green-glow);
+            animation: statusBlink 2s ease-in-out infinite;
+        }
+
+        @keyframes statusBlink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--muted-light);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 300;
+            transition: all 0.2s ease;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-links a:hover {
+            color: var(--electric-blue);
+        }
+
+        .nav-links a.active {
+            color: var(--electric-blue);
+        }
+
+        /* ─── Hero ─── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 8rem 2rem 4rem;
+            background: var(--deep-navy);
+        }
+
+        /* Grid overlay */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: 0;
+        }
+
+        /* Radial glow */
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 900px;
+            height: 600px;
+            background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.12) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .hero-scan-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid;
+            z-index: 0;
+        }
+
+        .ring-1 {
+            width: 600px;
+            height: 600px;
+            border-color: rgba(59, 130, 246, 0.08);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: expandRing 6s ease-in-out infinite;
+        }
+
+        .ring-2 {
+            width: 400px;
+            height: 400px;
+            border-color: rgba(34, 197, 94, 0.06);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: expandRing 6s ease-in-out infinite 2s;
+        }
+
+        .ring-3 {
+            width: 200px;
+            height: 200px;
+            border-color: rgba(59, 130, 246, 0.1);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: expandRing 6s ease-in-out infinite 4s;
+        }
+
+        @keyframes expandRing {
+            0% {
+                opacity: 0.6;
+                transform: translate(-50%, -50%) scale(0.95);
+            }
+
+            50% {
+                opacity: 0.2;
+                transform: translate(-50%, -50%) scale(1.05);
+            }
+
+            100% {
+                opacity: 0.6;
+                transform: translate(-50%, -50%) scale(0.95);
+            }
+        }
+
+        .hero-content {
+            max-width: 860px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text {
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.3s;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--cyber-green);
+            background: var(--cyber-green-dim);
+            border: 1px solid rgba(34, 197, 94, 0.25);
+            padding: 0.4rem 1rem;
+            border-radius: 2px;
+            letter-spacing: 0.1em;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--cyber-green);
+            border-radius: 50%;
+            box-shadow: 0 0 6px var(--cyber-green-glow);
+        }
+
+        .hero-headline {
+            font-size: 3.8rem;
+            font-weight: 300;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            color: var(--off-white);
+            letter-spacing: -0.02em;
+        }
+
+        .hero-headline-highlight {
+            display: block;
+            color: var(--electric-blue);
+            font-weight: 400;
+            text-shadow: 0 0 60px var(--electric-blue-glow);
+            margin-top: 0.25rem;
+        }
+
+        .hero-description {
+            font-size: 1rem;
+            color: var(--muted-light);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+            max-width: 640px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 0.85rem 2rem;
+            font-size: 0.8rem;
+            font-weight: 400;
+            font-family: 'DM Sans', sans-serif;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            letter-spacing: 0.05em;
+            border-radius: 2px;
+        }
+
+        .btn-primary {
+            background: var(--electric-blue);
+            color: var(--off-white);
+            box-shadow: 0 0 24px var(--electric-blue-glow);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 36px var(--electric-blue-glow), 0 0 60px rgba(59, 130, 246, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--silver);
+            border: 1px solid var(--navy-border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--electric-blue);
+            color: var(--electric-blue);
+            transform: translateY(-2px);
+        }
+
+        /* ─── Section Base ─── */
+        .section-wrap {
+            border-top: 1px solid var(--navy-border);
+            position: relative;
+        }
+
+        .section {
+            padding: 7rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+        }
+
+        .section-eyebrow {
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--electric-blue);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-eyebrow::after {
+            content: '';
+            flex: 1;
+            max-width: 60px;
+            height: 1px;
+            background: var(--electric-blue);
+            opacity: 0.4;
+        }
+
+        .section-title {
+            font-size: 2.4rem;
+            font-weight: 300;
+            color: var(--off-white);
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .section-title strong {
+            font-weight: 500;
+            color: var(--electric-blue);
+        }
+
+        .section-subtitle {
+            font-size: 0.9rem;
+            color: var(--muted-light);
+            max-width: 700px;
+            line-height: 1.8;
+            margin-top: 1rem;
+            font-weight: 300;
+        }
+
+        /* ─── Why Nucleo ─── */
+        .why-Nucleo-bg {
+            background: var(--navy-surface);
+        }
+
+        .why-Nucleo-content {
+            max-width: 820px;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .insight-block {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 0 2rem;
+            align-items: start;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .insight-block.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .insight-block:nth-child(2) {
+            transition-delay: 0.1s;
+        }
+
+        .insight-block:nth-child(3) {
+            transition-delay: 0.2s;
+        }
+
+        .insight-block:nth-child(4) {
+            transition-delay: 0.3s;
+        }
+
+        .insight-number {
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--electric-blue);
+            opacity: 0.6;
+            padding-top: 0.35rem;
+            letter-spacing: 0.1em;
+            white-space: nowrap;
+        }
+
+        .insight-text {
+            font-size: 0.9rem;
+            line-height: 1.85;
+            color: var(--muted-light);
+            font-weight: 300;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--navy-border);
+        }
+
+        .insight-block:last-child .insight-text {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        /* ─── What I Bring ─── */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5px;
+            background: var(--navy-border);
+            border: 1px solid var(--navy-border);
+        }
+
+        .capability-card {
+            background: var(--navy-surface);
+            padding: 2.5rem 2rem;
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+            transition: background 0.3s ease;
+        }
+
+        .capability-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            transition: opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        .card-1::before {
+            background: var(--electric-blue);
+            box-shadow: 0 0 20px var(--electric-blue-glow);
+        }
+
+        .card-2::before {
+            background: var(--cyber-green);
+            box-shadow: 0 0 20px var(--cyber-green-glow);
+        }
+
+        .card-3::before {
+            background: var(--electric-blue);
+            box-shadow: 0 0 20px var(--electric-blue-glow);
+        }
+
+        .card-4::before {
+            background: var(--cyber-green);
+            box-shadow: 0 0 20px var(--cyber-green-glow);
+        }
+
+        .capability-card:hover {
+            background: var(--navy-elevated);
+        }
+
+        .capability-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.6rem;
+            color: var(--muted);
+            letter-spacing: 0.15em;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-icon::before {
+            content: '';
+            width: 20px;
+            height: 1px;
+            background: currentColor;
+        }
+
+        .card-1 .card-icon {
+            color: var(--electric-blue);
+            opacity: 0.7;
+        }
+
+        .card-2 .card-icon {
+            color: var(--cyber-green);
+            opacity: 0.7;
+        }
+
+        .card-3 .card-icon {
+            color: var(--electric-blue);
+            opacity: 0.7;
+        }
+
+        .card-4 .card-icon {
+            color: var(--cyber-green);
+            opacity: 0.7;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--off-white);
+            margin-bottom: 0.75rem;
+            line-height: 1.3;
+            letter-spacing: -0.01em;
+        }
+
+        .card-subtitle {
+            font-size: 0.78rem;
+            color: var(--muted);
+            line-height: 1.6;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-detail {
+            font-size: 0.75rem;
+            color: var(--muted-light);
+            line-height: 1.7;
+            font-weight: 300;
+            margin-bottom: 1rem;
+        }
+
+        .card-win {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: var(--electric-blue-dim);
+            border-left: 2px solid var(--electric-blue);
+            font-size: 0.72rem;
+            color: var(--silver);
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .card-2 .card-win,
+        .card-4 .card-win {
+            background: var(--cyber-green-dim);
+            border-left-color: var(--cyber-green);
+        }
+
+        .card-win strong {
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.6rem;
+            letter-spacing: 0.1em;
+            display: block;
+            margin-bottom: 0.5rem;
+            opacity: 0.7;
+        }
+
+        /* ABOUT SECTION
+        .about-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            min-height: 100vh;
+        }
+
+        .timeline-container {
+            position: relative;
+            overflow-x: auto;
+            padding: 4rem 0 2rem;
+            scrollbar-width: thin;
+            scrollbar-color: transparent transparent;
+        }
+
+        .timeline-container:hover {
+            scrollbar-color: #555 #2a2a2a;
+        }
+
+        body.light-mode .timeline-container:hover {
+            scrollbar-color: #ccc #f0f0f0;
+        }
+
+        .timeline-container::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .timeline-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .timeline-container:hover::-webkit-scrollbar-track {
+            background: #2a2a2a;
+        }
+
+        body.light-mode .timeline-container:hover::-webkit-scrollbar-track {
+            background: #f0f0f0;
+        }
+
+        .timeline-container::-webkit-scrollbar-thumb {
+            background: transparent;
+            border-radius: 10px;
+        }
+
+        .timeline-container:hover::-webkit-scrollbar-thumb {
+            background: #555;
+        }
+
+        body.light-mode .timeline-container:hover::-webkit-scrollbar-thumb {
+            background: #ccc;
+        }
+
+        .timeline-wrapper {
+            position: relative;
+            min-width: max-content;
+            padding: 0 2rem;
+        }
+
+        .timeline-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #444;
+            z-index: 0;
+            transform: translateY(-50%);
+        }
+
+        body.light-mode .timeline-line {
+            background: #e0e0e0;
+        }
+
+        .timeline-items {
+            display: flex;
+            gap: 2rem;
+            position: relative;
+            justify-content: center;
+        }
+
+        .timeline-item {
+            flex: 0 0 auto;
+            width: 200px;
+            position: relative;
+        }
+
+        .timeline-item.above {
+            margin-bottom: 5rem;
+        }
+
+        .timeline-item.below {
+            margin-top: 5rem;
+        }
+
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #667eea;
+            border: 4px solid #1a1a1a;
+            box-shadow: 0 0 0 3px #667eea;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        body.light-mode .timeline-dot {
+            background: #007bff;
+            border-color: #fff;
+            box-shadow: 0 0 0 3px #007bff;
+        }
+
+        .timeline-item.above .timeline-dot {
+            bottom: -2.5rem;
+        }
+
+        .timeline-item.below .timeline-dot {
+            top: -2.5rem;
+        }
+
+        .timeline-item.education .timeline-dot {
+            background: #28a745;
+            box-shadow: 0 0 0 3px #28a745;
+        }
+
+        .timeline-item:hover .timeline-dot {
+            transform: translateX(-50%) scale(1.4);
+        }
+
+        .timeline-connector {
+            position: absolute;
+            width: 2px;
+            background: #444;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+            transition: background 0.3s ease;
+        }
+
+        body.light-mode .timeline-connector {
+            background: #e0e0e0;
+        }
+
+        .timeline-item.above .timeline-connector {
+            top: 100%;
+            height: 2.5rem;
+        }
+
+        .timeline-item.below .timeline-connector {
+            bottom: 100%;
+            height: 2.5rem;
+        }
+
+        .timeline-item:hover .timeline-connector {
+            background: #667eea;
+        }
+
+        body.light-mode .timeline-item:hover .timeline-connector {
+            background: #007bff;
+        }
+
+        .timeline-item.education:hover .timeline-connector {
+            background: #28a745;
+        }
+
+        body.light-mode .timeline-item.education:hover .timeline-connector {
+            background: #28a745;
+        }
+
+        .timeline-content {
+            background: #2a2a2a;
+            padding: 1.2rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            border: 2px solid #3a3a3a;
+            cursor: pointer;
+            text-align: center;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        body.light-mode .timeline-content {
+            background: #fafafa;
+            border-color: #f0f0f0;
+        }
+
+        .timeline-item.education .timeline-content {
+            border-color: rgba(40, 167, 69, 0.3);
+        }
+
+        body.light-mode .timeline-item.education .timeline-content {
+            border-color: #e8f5e9;
+        }
+
+        .timeline-item:hover .timeline-content {
+            background: #333;
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(102, 126, 234, 0.2);
+            border-color: #667eea;
+        }
+
+        body.light-mode .timeline-item:hover .timeline-content {
+            background: #fff;
+            box-shadow: 0 12px 24px rgba(0, 123, 255, 0.15);
+            border-color: #007bff;
+        }
+
+        .timeline-item.education:hover .timeline-content {
+            border-color: #28a745;
+        }
+
+        body.light-mode .timeline-item.education:hover .timeline-content {
+            border-color: #28a745;
+        }
+
+        .timeline-year {
+            font-size: 0.85rem;
+            color: #667eea;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+        }
+
+        body.light-mode .timeline-year {
+            color: #007bff;
+        }
+
+        .timeline-item.education .timeline-year {
+            color: #28a745;
+        }
+
+        .timeline-role {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 0.4rem;
+            line-height: 1.3;
+            min-height: 2.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.light-mode .timeline-role {
+            color: #1a1a1a;
+        }
+
+        .timeline-company {
+            font-size: 0.85rem;
+            color: #999;
+            font-weight: 500;
+        }
+
+        body.light-mode .timeline-company {
+            color: #666;
+        }
+
+        .timeline-details {
+            margin-top: 0.8rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid #444;
+            font-size: 0.8rem;
+            color: #999;
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        body.light-mode .timeline-details {
+            border-top-color: #e0e0e0;
+            color: #666;
+        }
+
+        .timeline-item:hover .timeline-details {
+            opacity: 1;
+            max-height: 100px;
+        } */
+
+        /* ─── Why This Role ─── */
+        .why-role-bg {
+            background: var(--navy-surface);
+        }
+
+        .role-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        .role-sidebar {
+            position: sticky;
+            top: 8rem;
+        }
+
+        .role-stat {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid var(--navy-border);
+        }
+
+        .role-stat:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .role-stat-number {
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: var(--electric-blue);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            font-family: 'Geist Mono', monospace;
+            text-shadow: 0 0 30px var(--electric-blue-glow);
+        }
+
+        .role-stat-label {
+            font-size: 0.75rem;
+            color: var(--muted);
+            font-weight: 300;
+            line-height: 1.5;
+        }
+
+        .role-text p {
+            font-size: 0.9rem;
+            line-height: 1.9;
+            color: var(--muted-light);
+            font-weight: 300;
+            margin-bottom: 1.75rem;
+        }
+
+        .role-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .role-text p em {
+            color: var(--silver);
+            font-style: normal;
+        }
+
+        /* ─── Contact ─── */
+        .contact-bg {
+            background: var(--deep-navy);
+        }
+
+        .contact-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .contact-headline {
+            font-size: 2.2rem;
+            font-weight: 300;
+            color: var(--off-white);
+            line-height: 1.3;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-headline strong {
+            color: var(--electric-blue);
+            font-weight: 400;
+        }
+
+        .contact-body {
+            font-size: 0.88rem;
+            color: var(--muted-light);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            background: var(--navy-border);
+            border: 1px solid var(--navy-border);
+        }
+
+        .contact-card {
+            background: var(--navy-surface);
+            padding: 2rem 2.5rem;
+            text-align: left;
+            transition: all 0.25s ease;
+            text-decoration: none;
+            color: var(--silver);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-card::after {
+            content: '→';
+            position: absolute;
+            right: 2.5rem;
+            color: var(--electric-blue);
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.25s ease;
+        }
+
+        .contact-card:hover {
+            background: var(--navy-elevated);
+            padding-left: 3rem;
+        }
+
+        .contact-card:hover::after {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--electric-blue-dim);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            flex-shrink: 0;
+        }
+
+        .contact-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: var(--electric-blue);
+        }
+
+        .contact-label {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: var(--off-white);
+        }
+
+        .contact-sublabel {
+            font-size: 0.7rem;
+            color: var(--muted);
+            margin-top: 0.25rem;
+            font-family: 'Geist Mono', monospace;
+        }
+
+        /* ─── Footer ─── */
+        .footer {
+            background: var(--deep-navy);
+            color: var(--muted);
+            text-align: center;
+            padding: 2.5rem 2rem;
+            font-size: 0.7rem;
+            border-top: 1px solid var(--navy-border);
+            font-family: 'Geist Mono', monospace;
+            letter-spacing: 0.08em;
+        }
+
+        /* ─── Fade-in ─── */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ─── Responsive ─── */
+        @media (max-width: 1024px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .role-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .role-sidebar {
+                position: static;
+            }
+
+            .contact-inner {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-headline {
+                font-size: 2.4rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-headline {
+                font-size: 1.9rem;
+            }
+
+            .section {
+                padding: 5rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="nav" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">RIDDHI BAJAJ</a>
+            <ul class="nav-links">
+                <li><a href="#why-Nucleo" class="nav-link">Why Nucleo</a></li>
+                <li><a href="#why-me" class="nav-link">Why Me</a></li>
+                <li><a href="#contact" class="nav-link">Let's Talk</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-scan-ring ring-1"></div>
+        <div class="hero-scan-ring ring-2"></div>
+        <div class="hero-scan-ring ring-3"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badge">CANDIDATE · CHIEF OF STAFF · NUCLEO</div>
+                <h1 class="hero-headline">
+                    Built for the 0→1.
+                    <span class="hero-headline-highlight">Here for the ∞.</span>
+                </h1>
+                <p class="hero-description">
+                    I've scaled 0-to-1 before. Built systems that convert leads into customers. I speak both data
+                    and GTM fluently. And I'm ready to help navigate hypergrowth with an A team.
+                </p>
+                <div class="hero-cta">
+                    <a href="#why-Nucleo" class="btn btn-secondary">Why Nucleo</a>
+                    <a href="#why-me" class="btn btn-secondary">Why Me</a>
+                    <a href="#contact" class="btn btn-primary">Let's Talk →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Nucleo -->
+    <div class="section-wrap why-Nucleo-bg fade-in" id="why-nucleo">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-eyebrow">01 — WHY NUCLEO</div>
+                <h2 class="section-title">Why Nucleo <strong>Resonates</strong></h2>
+            </div>
+            <div class="why-Nucleo-content">
+                <div class="insight-block fade-in">
+                    <span class="insight-number">[01]</span>
+                    <p class="insight-text">I’m excited about Nucleo because it’s exactly the kind of early-stage,
+                        high-impact environment where I thrive. I love working at the intersection of strategy and
+                        execution, turning priorities into systems, making fast, confident decisions, and helping
+                        founders focus on what matters most. The Chief of Staff role is the perfect seat for that: it
+                        lets me partner closely with the CEO, take ownership across GTM, operations, and projects, and
+                        see the direct impact of the work I do.</p>
+                </div>
+                <div class="insight-block fade-in">
+                    <span class="insight-number">[02]</span>
+                    <p class="insight-text">The mission is deeply motivating. Automating critical steps in oncology to
+                        reduce the time from diagnosis to treatment is high-stakes and tangible, and I want to
+                        contribute to something that meaningfully improves people’s lives. I’m drawn to roles where
+                        complexity is real, decisions are urgent, and the outcomes matter, and Nucleo hits all of those
+                        points.</p>
+                </div>
+                <div class="insight-block fade-in">
+                    <span class="insight-number">[03]</span>
+                    <p class="insight-text">I also value learning from founder-quality operators. Being in a team that
+                        is small, high-performing, and mission-driven is the kind of environment where I can both
+                        contribute immediately and grow, while helping shape processes, drive execution, and scale
+                        responsibly. It feels like a rare opportunity to combine impact, learning, and ownership, and
+                        that’s why I’m eager to join Nucleo.</p>
+                </div>
+                <!-- <div class="insight-block fade-in">
+                    <span class="insight-number">[04]</span>
+                    <p class="insight-text">This product has real breakout potential, and I want to help navigate that
+                        hypergrowth with a team that thinks like founders. That is what I see at Nucleo. I want to learn
+                        from that team and be in the room where those decisions get made.</p>
+                </div> -->
+            </div>
+        </div>
+    </div>
+
+
+    <div class="section-wrap fade-in" id="why-me">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-eyebrow">02 — CAPABILITY STACK</div>
+                <h2 class="section-title">What I <strong>Bring</strong></h2>
+                <p class="section-subtitle">I started close to customers, moved closer to the numbers, and now operate
+                    at the intersection of growth, product, and strategy.</p>
+            </div>
+            <div class="cards-grid">
+
+                <div class="capability-card card-1">
+                    <div class="card-icon">VECTOR · 01</div>
+                    <h3 class="card-title">Founder Force Multiplier</h3>
+                    <p class="card-subtitle">I do the work that gives founders back time and clarity.</p>
+                    <p class="card-detail">Partnered directly with leadership across startups to turn priorities into
+                        execution plans. Operated across product, GTM, analytics, and customer success without waiting
+                        for perfect structure.</p>
+                    <div class="card-win">
+                        <strong>ANCHOR WIN</strong>
+                        At GradRight, supported founders across onboarding, GTM, and product feedback loops,
+                        contributing to 20% ARR growth and 65% retention.
+                    </div>
+                </div>
+
+                <div class="capability-card card-2">
+                    <div class="card-icon">VECTOR · 02</div>
+                    <h3 class="card-title">GTM Systems Builder</h3>
+                    <p class="card-subtitle">I build acquisition engines, not one-off campaigns.</p>
+                    <p class="card-detail">Designed and ran multi-channel funnels from first touch to conversion. Built
+                        and operationalized CRMs, lead segmentation, scoring models, and nurture flows.</p>
+                    <div class="card-win">
+                        <strong>ANCHOR WIN</strong>
+                        At DataVinci, owned CRM onboarding and funnel experimentation, improving form conversion by 15%
+                        and discovery call lift by 40% while supporting global market expansion.
+                    </div>
+                </div>
+
+                <div class="capability-card card-3">
+                    <div class="card-icon">VECTOR · 03</div>
+                    <h3 class="card-title">Analytics Native Operator</h3>
+                    <p class="card-subtitle">I move comfortably between intuition and evidence.</p>
+                    <p class="card-detail">Trained in business analytics with deep hands-on experience in SQL, Python,
+                        and experimentation. Use data to prioritize. Translate messy signals into clear recommendations
+                        teams can act on.</p>
+                    <div class="card-win">
+                        <strong>ANCHOR WIN</strong>
+                        As a consultant with the Seattle Seahawks, built conversion and churn models and delivered
+                        lifecycle dashboards used for real targeting and decision-making.
+                    </div>
+                </div>
+
+                <div class="capability-card card-4">
+                    <div class="card-icon">VECTOR · 04</div>
+                    <h3 class="card-title">Customer-First Executor</h3>
+                    <p class="card-subtitle">I listen closely, then turn insight into action.</p>
+                    <p class="card-detail">Ran onboarding and conversion calls across B2B SaaS clients. Comfortable with
+                        demos, discovery, and customer success in fast-moving environments.</p>
+                    <div class="card-win">
+                        <strong>ANCHOR WIN</strong>
+                        At DealStreetAsia, turned attendee behavior and qualitative feedback into executive-ready
+                        narratives that helped drive a 30% YoY increase in ticket sales.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Why This Role -->
+    <div class="section-wrap why-role-bg fade-in">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-eyebrow">03 — TRAJECTORY</div>
+                <h2 class="section-title">Why <strong>This Role</strong></h2>
+            </div>
+            <div class="role-grid">
+                <div class="role-sidebar">
+                    <div class="role-stat">
+                        <div class="role-stat-number">3+</div>
+                        <div class="role-stat-label">Startups scaled across B2B SaaS, media, and edtech</div>
+                    </div>
+                    <div class="role-stat">
+                        <div class="role-stat-number">0→1</div>
+                        <div class="role-stat-label">Playbook-free market entries in US, Singapore, and beyond</div>
+                    </div>
+                    <div class="role-stat">
+                        <div class="role-stat-number">∞</div>
+                        <div class="role-stat-label">Ambition to eventually found — and a need to learn from the best
+                            first</div>
+                    </div>
+                </div>
+                <div class="role-text fade-in">
+                    <p>I started in product marketing because I liked being close to the user. Over time, I kept moving
+                        closer to the technical infrastructure and the numbers behind the story. That led me into growth
+                        analytics—building funnels, scoring leads, and identifying the specific levers that actually
+                        move revenue. The more I worked across teams, the more I realized I thrive in the "connective
+                        tissue" between product, clinical strategy, and growth. <em>That is what is pulling me toward a
+                            Chief of Staff role.</em> It is the highest-leverage seat for someone who can think
+                        analytically, execute quickly, and help founders turn complex technical priorities into
+                        repeatable systems.</p>
+
+                    <p>Nucleo stands out because of the gravity of the problem you are solving. Automating CT scan
+                        analysis for oncology isn't just about efficiency; it’s about precision at scale. <em>Nucleo is
+                            at
+                            a unique inflection point where AI is finally ready to move from a research curiosity to a
+                            core component of the clinical workflow, and has the talent density to lead that
+                            shift.</em> The opportunity to help shape how high-fidelity diagnostics are delivered in an
+                        AI-first medical landscape is rare.</p>
+
+                    <p>My goal over the next few years is to learn from best-in-class operators while building toward
+                        eventually founding. I want to see how elite teams make high-stakes decisions, navigate complex
+                        regulatory/hospital environments, and scale deep tech without losing speed. <em>Nucleo feels
+                            like the ultimate dojo for someone with an analytical spine and a hunger for GTM
+                            execution.</em> It is a place to learn fast, contribute meaningfully, and grow alongside
+                        people who build with the urgency of founders.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- <section class="about-section" id="about">
+        <div class="section-header">
+            <h1>About Me</h1>
+            <p>With over 6 years of experience in growth strategy and analytics, I’ve learned how data can unlock
+                business growth when translated effectively. My journey has been self-directed, fueled by curiosity,
+                learning, and a passion for solving complex data challenges.</p>
+        </div> -->
+
+    <!-- <div class="timeline-container" id="timeline">
+        <div class="timeline-wrapper">
+            <div class="timeline-line"></div>
+            <div class="timeline-items">
+                <div class="timeline-item education above">
+                    <div class="timeline-connector"></div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2019</div>
+                        <div class="timeline-role">BCom Honours</div>
+                        <div class="timeline-company">University of Delhi<br><br></div>
+                        <div class="timeline-details">
+                            <div>Graduated Jun 2019</div>
+                            <div>New Delhi, India</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item below">
+                    <div class="timeline-connector"></div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2019–2021</div>
+                        <div class="timeline-role">Product Marketing Manager</div>
+                        <div class="timeline-company">IndianFolk</div>
+                        <div class="timeline-details">
+                            <div>May 2019 – Nov 2021</div>
+                            <div>Remote</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item below">
+                    <div class="timeline-connector"></div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2021–2023</div>
+                        <div class="timeline-role">Growth Product Manager</div>
+                        <div class="timeline-company">GradRight</div>
+                        <div class="timeline-details">
+                            <div>Nov 2021 – Jun 2023</div>
+                            <div>Singapore</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item education above">
+                    <div class="timeline-connector"></div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2023</div>
+                        <div class="timeline-role">MS Venture Creation</div>
+                        <div class="timeline-company">National University of Singapore</div>
+                        <div class="timeline-details">
+                            <div>Graduated Jun 2023</div>
+                            <div>Singapore</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item below">
+                    <div class="timeline-connector"></div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2023–2024</div>
+                        <div class="timeline-role">Project Lead</div>
+                        <div class="timeline-company">DealStreetAsia</div>
+                        <div class="timeline-details">
+                            <div>Jun 2023 – Jan 2024</div>
+                            <div>Singapore</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item below">
+                    <div class="timeline-connector"></div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2024–2025</div>
+                        <div class="timeline-role">Growth Lead</div>
+                        <div class="timeline-company">DataVinci Analytics</div>
+                        <div class="timeline-details">
+                            <div>May 2024 – Jan 2025</div>
+                            <div>Remote</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item below">
+                    <div class="timeline-connector"></div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2025–Now</div>
+                        <div class="timeline-role">Data Science & Analytics</div>
+                        <div class="timeline-company">Seattle Seahawks</div>
+                        <div class="timeline-details">
+                            <div>Jun 2025 – Present</div>
+                            <div>Seattle, WA</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item education above">
+                    <div class="timeline-connector"></div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2026</div>
+                        <div class="timeline-role">MS Business Analytics</div>
+                        <div class="timeline-company">University of Washington</div>
+                        <div class="timeline-details">
+                            <div>Expected Jun 2026</div>
+                            <div>Tacoma, WA</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> -->
+    <!-- </section> -->
+
+    <!-- Contact -->
+    <div class="section-wrap contact-bg fade-in" id="contact">
+        <div class="section">
+            <div class="contact-inner">
+                <div>
+                    <div class="section-eyebrow">04 — NEXT STEP</div>
+                    <h2 class="contact-headline">Let's <strong>Build</strong><br>Together</h2>
+                    <p class="contact-body">If this seems like a fit for what you are building, I'd love to talk — about
+                        the role, the company, or where the product is headed. I move fast and I ask good questions.</p>
+                </div>
+                <div class="contact-links">
+                    <a href="mailto:riddhibajaj.work@gmail.com" class="contact-card">
+                        <div class="contact-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path
+                                    d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="contact-label">Email</div>
+                            <div class="contact-sublabel">riddhibajaj.work@gmail.com</div>
+                        </div>
+                    </a>
+                    <a href="https://www.linkedin.com/in/riddhibajaj/" target="_blank" class="contact-card">
+                        <div class="contact-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path
+                                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="contact-label">LinkedIn</div>
+                            <div class="contact-sublabel">linkedin.com/in/riddhibajaj</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>BUILT FOR NUCLEO · RIDDHI BAJAJ © 2026</p>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Navbar scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Active nav link
+        const sections = document.querySelectorAll('[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                if (pageYOffset >= section.offsetTop - 200) current = section.getAttribute('id');
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+            });
+        });
+
+        // Intersection observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.fade-in, .insight-block').forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>
